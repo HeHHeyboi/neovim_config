@@ -18,6 +18,12 @@ vim.lsp.config('ols', {
 		enable_snippets = true,
 		enable_semantic_tokens = true,
 		verbose = false,
+		collections = {
+			{ name = "base",   path = "/opt/odin/base" },
+			{ name = "shared", path = "/opt/odin/shared" },
+			{ name = "core",   path = "/opt/odin/core" },
+			{ name = "vendor", path = "/opt/odin/vendor" },
+		},
 		checker_args = "-vet-unused-variables -vet-shadowing"
 	},
 })

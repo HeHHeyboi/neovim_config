@@ -24,6 +24,8 @@ require("blink.cmp").setup({
 		preset = 'default',
 		-- ['<C-y>'] = { 'select_and_accept', 'fallback' },
 		['<CR>'] = { 'select_and_accept', 'fallback' },
+		['<C-n>'] = { 'show_and_insert', 'insert_next', 'fallback_to_mappings', },
+		['<C-p>'] = { 'show_and_insert', 'insert_prev', 'fallback_to_mappings' },
 		['<C-d>'] = { 'show', 'show_documentation', 'hide_documentation' },
 		['<C-1>'] = { function(cmp) cmp.accept({ index = 1 }) end },
 		['<C-2>'] = { function(cmp) cmp.accept({ index = 2 }) end },
@@ -37,13 +39,12 @@ require("blink.cmp").setup({
 		-- Adjusts spacing to ensure icons are aligned
 		nerd_font_variant = 'mono'
 	},
-
 	-- (Default) Only show the documentation popup when manually triggered
 	completion = {
 		documentation = { auto_show = false },
 		-- keyword = { range = "full" },
 		menu = {
-			auto_show = true,
+			auto_show = false,
 			scrollbar = false,
 			draw = {
 				columns = {
@@ -54,8 +55,8 @@ require("blink.cmp").setup({
 		},
 		list = {
 			selection = {
-				preselect = false,
-				auto_insert = false,
+				preselect = true,
+				auto_insert = true,
 			}
 		},
 		accept = {
@@ -67,18 +68,20 @@ require("blink.cmp").setup({
 		enabled = true,
 		completion = {
 			menu = {
-				scrollbar = false,
 				auto_show = true,
+				scrollbar = false,
 			},
 			list = {
 				selection = {
-					preselect = false,
+					preselect = true,
 					auto_insert = false,
 				}
 			},
 		},
 		keymap = {
 			preset = 'cmdline',
+			['<C-p>'] = { 'show_and_insert_or_accept_single', 'select_prev', 'fallback' },
+			['<C-n>'] = { 'show_and_insert_or_accept_single', 'select_next', 'fallback' },
 			['<C-1>'] = { function(cmp) cmp.accept({ index = 1 }) end },
 			['<C-2>'] = { function(cmp) cmp.accept({ index = 2 }) end },
 			['<C-3>'] = { function(cmp) cmp.accept({ index = 3 }) end },
@@ -90,7 +93,7 @@ require("blink.cmp").setup({
 	-- Default list of enabled providers defined so that you can extend it
 	-- elsewhere in your config, without redefining it, due to `opts_extend`
 	sources = {
-		default = { 'lsp', 'path', 'snippets', 'buffer' },
+		default = { 'lsp', 'snippets', 'path', 'buffer' },
 		providers = {
 			lsp = {
 				name      = "LSP",

@@ -19,7 +19,7 @@ local onedark_hl = function()
 		["CursorLine"] = { bg = "#2e3139" }, -- "#2e3139"
 		["Comment"] = { fg = "#62697a" }, -- "#575e6e"
 		["Conceal"] = { fg = "#ffffff" },
-		["WinSeperator"] = { fg = "#ffffff" },
+		["WinSeparator"] = { fg = "#ffffff" },
 		["@comment"] = { fg = "#62697a" },
 		["@spell.odin"] = { fg = "#62697a" },
 		["@lsp.type.comment"] = { fg = "#575e6e" },
@@ -63,21 +63,16 @@ require("tokyonight").setup({
 		-- colors.bg = "#1a1b27"
 	end,
 	on_highlights = function(hl, c)
-		hl.LineNr = {
-			fg = CursorLineNr,
-		}
-		hl.LineNrAbove = {
-			fg = LineNr,
-		}
-		hl.LineNrBelow = {
-			fg = LineNr,
-		}
-		hl.Whitespace = {
-			fg = "#35354f"
-		}
-		-- hl.Normal = {
-		-- 	bg = "#000000"
-		-- }
+		hl.LineNr = { fg = CursorLineNr, }
+		hl.LineNrAbove = { fg = LineNr, }
+		hl.LineNrBelow = { fg = LineNr, }
+		hl.Whitespace = { fg = "#35354f" }
+		hl.WinSeparator = { fg = "#a9b1d6" }
+		-- NOTE: Below this is for other terminal to make Transparent bg
+		-- hl.Normal = { bg = "none" }
+		-- hl.NormalNC = { bg = "none" }
+		-- hl.SignColumn = { bg = "none" }
+		-- hl.FoldColumn = { bg = "none" }
 	end
 })
 
