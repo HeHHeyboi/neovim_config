@@ -6,7 +6,7 @@ if not vim.o.diff then
 	vim.cmd("packadd nvim.undotree")
 	require("pack.blink")
 	require("pack.conform")
-	require("pack.harpoon")
+	-- require("pack.harpoon")
 	require("pack.surround")
 	require("pack.treesitter-manager")
 	require("pack.trouble")

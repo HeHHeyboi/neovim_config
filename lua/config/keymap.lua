@@ -16,6 +16,10 @@ keymap("n", "<leader>w", function()
 	vim.cmd("w")
 end, { silent = true })
 
+-- NOTE: Clear Multi Cursor
+-- local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+-- vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+
 keymap("o", 'in"', function()
 	MoveToNextQuote("\"", 'f', 'i')
 end, {})
