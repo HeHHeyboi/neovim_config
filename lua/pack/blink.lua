@@ -5,6 +5,8 @@ vim.pack.add({
 	'https://github.com/rafamadriz/friendly-snippets',
 })
 
+local max_index = 5
+
 ---@module 'blink.cmp'
 ---@type blink.cmp.Config
 require("blink.cmp").setup({
@@ -29,11 +31,11 @@ require("blink.cmp").setup({
 		['<C-n>'] = { 'show', 'select_next', 'fallback_to_mappings', },
 		['<C-p>'] = { 'show', 'select_prev', 'fallback_to_mappings' },
 		['<C-d>'] = { 'show', 'show_documentation', 'hide_documentation' },
-		['<C-1>'] = { function(cmp) cmp.accept({ index = 1 }) end },
-		['<C-2>'] = { function(cmp) cmp.accept({ index = 2 }) end },
-		['<C-3>'] = { function(cmp) cmp.accept({ index = 3 }) end },
-		['<C-4>'] = { function(cmp) cmp.accept({ index = 4 }) end },
-		['<C-5>'] = { function(cmp) cmp.accept({ index = 5 }) end },
+		['<C-1>'] = { function(cmp) cmp.accept({ index = 2 }) end },
+		['<C-2>'] = { function(cmp) cmp.accept({ index = 3 }) end },
+		['<C-3>'] = { function(cmp) cmp.accept({ index = 4 }) end },
+		['<C-4>'] = { function(cmp) cmp.accept({ index = 5 }) end },
+		['<C-5>'] = { function(cmp) cmp.accept({ index = 6 }) end },
 	},
 
 	appearance = {
@@ -49,9 +51,25 @@ require("blink.cmp").setup({
 			auto_show = false,
 			scrollbar = false,
 			draw = {
+				padding = 1,
 				columns = {
-					{ "kind_icon", gap = 1 },
-					{ "label",     "label_description", gap = 1 },
+					-- Preset 1
+					-- { "label",    "label_description", gap = 1 },
+					-- { "kind_icon" },
+					-- Preset 2
+					{ "label", "label_description", "kind_icon", gap = 1 },
+					{ "index" }
+				},
+				components = {
+					index = {
+						highlight = 'BlinkCmpGhostText',
+						text = function(ctx)
+							if ctx.idx ~= 1 and ctx.idx - 1 <= max_index then
+								return "" .. ctx.idx - 1
+							end
+							return ""
+						end,
+					}
 				}
 			}
 		},
@@ -84,11 +102,11 @@ require("blink.cmp").setup({
 			preset = 'cmdline',
 			['<C-p>'] = { 'show_and_insert_or_accept_single', 'select_prev', 'fallback' },
 			['<C-n>'] = { 'show_and_insert_or_accept_single', 'select_next', 'fallback' },
-			['<C-1>'] = { function(cmp) cmp.accept({ index = 1 }) end },
-			['<C-2>'] = { function(cmp) cmp.accept({ index = 2 }) end },
-			['<C-3>'] = { function(cmp) cmp.accept({ index = 3 }) end },
-			['<C-4>'] = { function(cmp) cmp.accept({ index = 4 }) end },
-			['<C-5>'] = { function(cmp) cmp.accept({ index = 5 }) end },
+			['<C-1>'] = { function(cmp) cmp.accept({ index = 2 }) end },
+			['<C-2>'] = { function(cmp) cmp.accept({ index = 3 }) end },
+			['<C-3>'] = { function(cmp) cmp.accept({ index = 4 }) end },
+			['<C-4>'] = { function(cmp) cmp.accept({ index = 5 }) end },
+			['<C-5>'] = { function(cmp) cmp.accept({ index = 6 }) end },
 		},
 	},
 
