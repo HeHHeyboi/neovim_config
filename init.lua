@@ -40,20 +40,20 @@ require("config")
 
 -- NOTE: vim options
 vim.g.mapleader = " "
-opt.smarttab = true
-opt.encoding = "UTF-8"
-opt.swapfile = false
-opt.cursorline = true
-opt.cursorlineopt = "number"
-opt.wrap = false
-opt.sidescroll = 20
-opt.sidescrolloff = 10
-opt.list = false
+vim.opt.smarttab = true
+vim.opt.encoding = "UTF-8"
+vim.opt.swapfile = false
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = "number"
+vim.opt.wrap = false
+vim.opt.sidescroll = 20
+vim.opt.sidescrolloff = 10
+vim.opt.list = false
 -- opt.guicursor = "r-cr-o:hor20"
-opt.guicursor = ""
+vim.opt.guicursor = ""
 -- opt.listchars = {}
 -- opt.listchars = { tab = "| " }
-opt.listchars = { tab = "┆ ", leadmultispace = "┆   " }
+vim.opt.listchars = { tab = "┆ ", leadmultispace = "┆   " }
 -- opt.listchars = { tab = "┆ " }
 -- opt.listchars = { tab = "┊ ", leadmultispace = "┊   " }
 -- opt.listchars = { tab = "┇ ", space = "" }
@@ -74,13 +74,13 @@ vim.opt.foldmethod = 'expr'
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 -- opt.foldtext = "foldtext() .. \" ...\""
 -- NOTE: if don't want to use nvim-ufo virtual_text try uncomment below
-opt.foldtext = ""
-opt.fillchars = "fold:."
+vim.opt.foldtext = ""
+vim.opt.fillchars = "fold:."
 
-opt.foldenable = true
-opt.foldlevel = 99
-opt.foldlevelstart = 99
-opt.foldnestmax = 4
+vim.opt.foldenable = true
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldnestmax = 4
 
 -- cmd("highlight MatchParen guibg=white guifg=black gui=NONE")
 -- Get godot jump when create or click script

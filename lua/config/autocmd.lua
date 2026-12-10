@@ -1,5 +1,6 @@
 if vim.fn.argc() == 0 then
 	vim.cmd("Oil")
+	-- vim.cmd("edit .")
 end
 
 require("config.format")

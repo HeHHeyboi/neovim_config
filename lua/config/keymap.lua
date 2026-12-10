@@ -114,6 +114,9 @@ keymap("n", "<leader>td", ":TodoTrouble<cr>", { desc = "open Todo with Trouble" 
 -- 	local mark = vim.fn.nr2char(vim.fn.getchar())
 -- 	vim.cmd("delmark " .. mark)
 -- end, {})
+--
+-- NOTE: Nvim builtin Dir list
+-- keymap("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })
 
 -- NOTE: Oil.nvim
 keymap("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })

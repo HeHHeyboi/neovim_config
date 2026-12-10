@@ -24,8 +24,10 @@ require("blink.cmp").setup({
 		preset = 'default',
 		-- ['<C-y>'] = { 'select_and_accept', 'fallback' },
 		['<CR>'] = { 'select_and_accept', 'fallback' },
-		['<C-n>'] = { 'show_and_insert', 'insert_next', 'fallback_to_mappings', },
-		['<C-p>'] = { 'show_and_insert', 'insert_prev', 'fallback_to_mappings' },
+		-- ['<C-n>'] = { 'show_and_insert', 'insert_next', 'fallback_to_mappings', },
+		-- ['<C-p>'] = { 'show_and_insert', 'insert_prev', 'fallback_to_mappings' },
+		['<C-n>'] = { 'show', 'select_next', 'fallback_to_mappings', },
+		['<C-p>'] = { 'show', 'select_prev', 'fallback_to_mappings' },
 		['<C-d>'] = { 'show', 'show_documentation', 'hide_documentation' },
 		['<C-1>'] = { function(cmp) cmp.accept({ index = 1 }) end },
 		['<C-2>'] = { function(cmp) cmp.accept({ index = 2 }) end },
@@ -56,7 +58,7 @@ require("blink.cmp").setup({
 		list = {
 			selection = {
 				preselect = true,
-				auto_insert = true,
+				auto_insert = false,
 			}
 		},
 		accept = {

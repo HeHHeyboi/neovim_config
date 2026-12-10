@@ -5,5 +5,5 @@ if vim.g.neovide then
 	vim.g.neovide_scale_factor = 1.00
 	vim.g.neovide_position_animation_length = 0.0
 	vim.g.neovide_scroll_animation_length = 0.0
-	vim.g.neovide_normal_opacity = 0.85
+	-- vim.g.neovide_normal_opacity = 0.85
 end

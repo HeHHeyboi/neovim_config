@@ -4,7 +4,7 @@ vim.pack.add({
 })
 
 require("oil").setup({
-	default_file_explorer = true,
+	default_file_explorer = false,
 	view_options = {
 		show_hidden = true,
 		natural_order = true,
