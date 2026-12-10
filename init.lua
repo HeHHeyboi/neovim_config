@@ -40,6 +40,7 @@ require("config")
 
 -- NOTE: vim options
 vim.g.mapleader = " "
+vim.g.loaded_nvim_dir_plugin = 1
 vim.opt.smarttab = true
 vim.opt.encoding = "UTF-8"
 vim.opt.swapfile = false
