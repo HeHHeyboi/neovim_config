@@ -1,5 +1,5 @@
-set grepprg=rg\ --vimgrep\ --no-heading\ --smart-case
-set grepformat=%f:%l:%c:%m,%f:%l:%m
+" set grepprg=rg\ --vimgrep\ --no-heading\ --smart-case
+" set grepformat=%f:%l:%c:%m,%f:%l:%m
 let mapleader = "\<Space>"
 " Normal mode mappings
 " nnoremap <Tab> :tabnext<CR>

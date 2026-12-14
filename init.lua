@@ -3,6 +3,9 @@ local opt = vim.opt
 local cmd = vim.cmd
 local vimrc = vim.fn.stdpath("config") .. "/config.vim"
 local keymap = vim.fn.stdpath("config") .. "/vim/keymap.vim"
+
+vim.opt.grepprg = "rg --vimgrep --no-heading --smart-case"
+vim.opt.grepformat = "%f:%l:%c:%m,%f:%l:%m"
 vim.loader.enable(true)
 require("vim._core.ui2").enable({
 	enable = true
@@ -21,10 +24,12 @@ vim.diagnostic.config({
 	signs = true,
 	underline = true,
 })
+
 vim.filetype.add({
 	extension = {
 		lox = 'lox',
 		lx = 'lox',
+		clox = 'lox',
 	},
 	pattern = {
 		['.env.*'] = 'sh',
