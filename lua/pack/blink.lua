@@ -62,7 +62,7 @@ require("blink.cmp").setup({
 				},
 				components = {
 					index = {
-						highlight = 'BlinkCmpGhostText',
+						highlight = 'BlinkCmpLabel',
 						text = function(ctx)
 							if ctx.idx ~= 1 and ctx.idx - 1 <= max_index then
 								return "" .. ctx.idx - 1

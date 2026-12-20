@@ -17,7 +17,7 @@ if vim.uv.os_uname().sysname == "Windows_NT" then
 	vim.o.shellxquote = ""
 	vim.o.shelltemp = false
 end
--- vim.o.winborder = "rounded"
+vim.o.winborder = "rounded"
 
 vim.diagnostic.config({
 	virtual_text = true,
@@ -69,9 +69,9 @@ vim.opt.listchars = { tab = "┆ ", leadmultispace = "┆   " }
 -- cmd.colorscheme("tokyodark")
 -- cmd.colorscheme("nordic")
 
--- vim.g.ayucolor = "mirage" -- "mirage" or "dark"
--- cmd.colorscheme("ayu")
-cmd.colorscheme("tokyonight-night") -- NOTE:"tokyonight-night", "tokyonight-storm", "tokyonight-day", "tokyonight-moon"
+-- vim.g.ayucolor = "dark" -- "mirage" or "dark"
+cmd.colorscheme("ayu")
+-- cmd.colorscheme("tokyonight-night") -- NOTE:"tokyonight-night", "tokyonight-storm", "tokyonight-day", "tokyonight-moon"
 -- cmd.colorscheme("kanagawa") -- NOTE:"kanagawa-dragon", "kanagawa-wave", "kanagawa-lotus"
 
 cmd("set mouse=a")

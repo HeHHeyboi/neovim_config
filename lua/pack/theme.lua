@@ -1,7 +1,8 @@
 vim.pack.add({
 	"https://github.com/tiagovla/tokyodark.nvim",
 	"https://github.com/folke/tokyonight.nvim",
-	"https://github.com/ayu-theme/ayu-vim",
+	-- "https://github.com/ayu-theme/ayu-vim",
+	"https://github.com/shatur/neovim-ayu",
 	"https://github.com/rebelot/kanagawa.nvim",
 	'https://github.com/navarasu/onedark.nvim',
 	-- { src = 'https://github.com/navarasu/onedark.nvim', version = "93f0080d9757afaa7ee9e1ce268dd19f7460b235" },
@@ -51,7 +52,7 @@ require("onedark").setup({
 	style = 'darker', -- Default theme style. Choose between 'dark', 'darker', 'cool', 'deep', 'warm', 'warmer' and 'light'
 	highlights = onedark_hl()
 })
-require('onedark').load()
+-- require('onedark').load()
 -- NOTE: Tokyodark
 require("tokyodark").setup() -- calling setup is optional
 
@@ -111,4 +112,31 @@ require("kanagawa").setup({
 		},
 	},
 
+})
+
+require("ayu").setup({
+	mirage = false,
+	terminal = false,
+	overrides = function()
+		local c = require("ayu.colors")
+		return {
+			["CursorLineNr"]          = { fg = c.accent, bold = true },
+			["LineNr"]                = { fg = LineNr },
+			['@markup.heading']       = { fg = c.keyword, bold = true },
+			['@markup.strong']        = { fg = c.keyword, bold = true },
+			['@markup.italic']        = { fg = c.keyword, italic = true },
+			['@markup.list']          = { fg = c.vcs_added },
+			['@markup.raw']           = { fg = c.tag, bg = c.selection_inactive },
+			['@markup.quote']         = { fg = c.constant, italic = true },
+			['@module']               = { fg = c.fg },
+			['@string.documentation'] = { fg = c.lsp_inlay_hint },
+			['@variable.builtin']     = { fg = c.fg },
+
+			-- MatchParen                = { fg = "#000000", bg = c.accent, sp = "#000000", underline = true },
+			SpecialKey                = { fg = c.fg_idle },
+			-- Blink highlight
+			BlinkCmpGhostText         = { fg = c.fg_idle },
+			BlinkCmpLabel             = { fg = c.fg },
+		}
+	end
 })
